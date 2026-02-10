@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lead Scoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    padding: 10px 20px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+}
+.result {
+    margin-top: 20px;
+    text-align: left;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h2>AI Lead Scoring</h2>
+
+<div class="container">
+    <input id="name" placeholder="Lead Name">
+    <textarea id="budget" placeholder="Budget Details"></textarea>
+    <textarea id="need" placeholder="Business Need"></textarea>
+    <select id="urgency">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+    <button onclick="generate()">Score Lead</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function generate() {
+    const data = {
+        name: document.getElementById("name").value,
+        budget: document.getElementById("budget").value,
+        need: document.getElementById("need").value,
+        urgency: document.getElementById("urgency").value
+    };
+
+    document.getElementById("result").innerHTML = "Loading...";
+
+    fetch("/score-lead", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = data.response;
+    })
+    .catch(err => {
+        document.getElementById("result").innerHTML = "Error scoring lead.";
+    });
+}
+</script>
+
+</body>
+</html>

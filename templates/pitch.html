@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sales Pitch Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    padding: 10px 20px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+}
+.result {
+    margin-top: 20px;
+    text-align: left;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h2>AI Sales Pitch Generator</h2>
+
+<div class="container">
+    <input id="product" placeholder="Product Name">
+    <textarea id="persona" placeholder="Customer Persona"></textarea>
+    <button onclick="generate()">Generate Pitch</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function generate() {
+    const data = {
+        product: document.getElementById("product").value,
+        persona: document.getElementById("persona").value
+    };
+
+    document.getElementById("result").innerHTML = "Loading...";
+
+    fetch("/generate-pitch", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = data.response;
+    })
+    .catch(err => {
+        document.getElementById("result").innerHTML = "Error generating pitch.";
+    });
+}
+</script>
+
+</body>
+</html>
